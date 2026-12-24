@@ -1,0 +1,110 @@
+{
+  "status": "complete",
+  "method": "local ridge regression",
+  "splits": {
+    "train": {
+      "days_utc": [
+        "2025-08-01",
+        "2025-08-02",
+        "2025-08-03",
+        "2025-08-04",
+        "2025-08-05",
+        "2025-08-06",
+        "2025-08-07",
+        "2025-08-08",
+        "2025-08-09",
+        "2025-08-10",
+        "2025-08-11",
+        "2025-08-12",
+        "2025-08-13",
+        "2025-08-14",
+        "2025-08-15",
+        "2025-08-16",
+        "2025-08-17",
+        "2025-08-18",
+        "2025-08-19",
+        "2025-08-20",
+        "2025-08-21"
+      ],
+      "pairs": 2545,
+      "target_valid_pixels": 10372876,
+      "actual_lead_seconds": {
+        "min": 592.605,
+        "median": 599.93,
+        "max": 607.758
+      }
+    },
+    "validation": {
+      "days_utc": [
+        "2025-08-22",
+        "2025-08-23",
+        "2025-08-24",
+        "2025-08-25",
+        "2025-08-26"
+      ],
+      "pairs": 567,
+      "target_valid_pixels": 3033607,
+      "actual_lead_seconds": {
+        "min": 593.997,
+        "median": 599.953,
+        "max": 604.851
+      }
+    },
+    "test": {
+      "days_utc": [
+        "2025-08-27",
+        "2025-08-28",
+        "2025-08-29",
+        "2025-08-30",
+        "2025-08-31"
+      ],
+      "pairs": 583,
+      "target_valid_pixels": 4256240,
+      "actual_lead_seconds": {
+        "min": 594.406,
+        "median": 600.004,
+        "max": 604.844
+      }
+    }
+  },
+  "test_metrics": {
+    "persistence": {
+      "model": "persistence",
+      "subset": "all",
+      "pairs": 583,
+      "pixels": 4256240,
+      "squared_error_sum": 658193976.3447735,
+      "absolute_error_sum": 36298352.391448505,
+      "rmse_dbz": 12.435518480798393,
+      "mae_dbz": 8.528267294947772
+    },
+    "radar_only": {
+      "model": "radar_only",
+      "subset": "all",
+      "pairs": 583,
+      "pixels": 4256240,
+      "squared_error_sum": 234971298.02751502,
+      "absolute_error_sum": 22622871.8465895,
+      "rmse_dbz": 7.430094776739402,
+      "mae_dbz": 5.315224669330089
+    },
+    "radar_himawari": {
+      "model": "radar_himawari",
+      "subset": "all",
+      "pairs": 583,
+      "pixels": 4256240,
+      "squared_error_sum": 235212235.4344248,
+      "absolute_error_sum": 22618320.92646823,
+      "rmse_dbz": 7.433903176123156,
+      "mae_dbz": 5.314155434484012
+    }
+  },
+  "validation_selected": {
+    "radar_only": 0.1,
+    "radar_himawari": 0.1
+  },
+  "test_input_missing_label_pixels": 898403,
+  "evaluation_mask": "target radar_valid_mask",
+  "persistence_missing_input_dbzh": 0.0,
+  "script_sha256": "631be83b072d8f9d8bfa5c6f78bb592766b95cec3789739848749b7a76deead0"
+}

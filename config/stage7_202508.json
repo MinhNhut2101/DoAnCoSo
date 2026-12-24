@@ -1,0 +1,12 @@
+{
+  "train_days_utc": ["2025-08-01", "2025-08-21"],
+  "validation_days_utc": ["2025-08-22", "2025-08-26"],
+  "test_days_utc": ["2025-08-27", "2025-08-31"],
+  "lead_seconds": 600,
+  "lead_tolerance_seconds": 10,
+  "min_target_valid_fraction": 0.001,
+  "persistence_missing_input_dbzh": 0.0,
+  "train_pixels_per_pair": 2048,
+  "seed": 202508,
+  "ridge_penalties": [0.00001, 0.0001, 0.001, 0.01, 0.1, 1.0]
+}

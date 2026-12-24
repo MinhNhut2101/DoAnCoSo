@@ -1,0 +1,117 @@
+{
+  "qa_status": "PASS",
+  "input_dir": "D:/DoAn1/outputs/rework_stage5",
+  "period_utc": [
+    "2025-08-01",
+    "2025-08-31"
+  ],
+  "config_sha256": "5503f06209c9e62f7c73415d914eea6aad01809a5a9d22c21c662a10619204de",
+  "stage5_index_sha256": "c441d9cfdfa500e175c4da570cc4910f4079e12f796c99bf358c9f1c3c383fab",
+  "days": 31,
+  "nominal_frames": 4464,
+  "stage5_status": {
+    "success": 4387,
+    "read_error": 71,
+    "unmatched": 6
+  },
+  "stage5_no_sample_reasons": {
+    "source_segment_unavailable": 71,
+    "no_positive_overlap": 6
+  },
+  "qa_attempted": 4387,
+  "qa_passed": 4387,
+  "qa_failed": 0,
+  "index_errors": [],
+  "quality_flags": {
+    "low_valid_fraction": 2762,
+    "zero_valid_dbzh": 102,
+    "has_valid_dbzh": 1523
+  },
+  "grid_cells_per_sample": 65536,
+  "radar_valid_fraction": {
+    "min": 0.0,
+    "p05": 6.103515625e-05,
+    "median": 0.02203369140625,
+    "p95": 0.2599929809570312,
+    "max": 0.5081787109375
+  },
+  "midpoint_diff_sec": {
+    "min": 103.344,
+    "p05": 104.6798,
+    "median": 122.475,
+    "p95": 124.9907,
+    "max": 128.7305
+  },
+  "overlap_sec": {
+    "min": 113.815,
+    "p05": 118.9313,
+    "median": 120.58,
+    "p95": 121.7354,
+    "max": 122.929
+  },
+  "himawari_missing_cells_by_channel": {
+    "B08": 0,
+    "B13": 0,
+    "B14": 0,
+    "B15": 0,
+    "B16": 0
+  },
+  "training_filter": {
+    "min_valid_fraction": 0.001,
+    "zero_label_targets_excluded": true,
+    "label_mask": "radar_valid_mask",
+    "applies_to": "target frame; temporal pairing happens in stage 7"
+  },
+  "filter_scenarios": [
+    {
+      "min_valid_fraction": 0,
+      "min_valid_pixels": 1,
+      "eligible_samples": 4285,
+      "audited_samples": 4387,
+      "sample_retention_fraction": 0.9767494871210395,
+      "eligible_label_pixels": 18086148,
+      "audited_label_pixels": 18086148,
+      "label_pixel_retention_fraction": 1.0
+    },
+    {
+      "min_valid_fraction": 0.001,
+      "min_valid_pixels": 66,
+      "eligible_samples": 3784,
+      "audited_samples": 4387,
+      "sample_retention_fraction": 0.8625484385684978,
+      "eligible_label_pixels": 18074514,
+      "audited_label_pixels": 18086148,
+      "label_pixel_retention_fraction": 0.9993567452837387
+    },
+    {
+      "min_valid_fraction": 0.01,
+      "min_valid_pixels": 656,
+      "eligible_samples": 2793,
+      "audited_samples": 4387,
+      "sample_retention_fraction": 0.6366537497150673,
+      "eligible_label_pixels": 17770634,
+      "audited_label_pixels": 18086148,
+      "label_pixel_retention_fraction": 0.982554936518268
+    },
+    {
+      "min_valid_fraction": 0.05,
+      "min_valid_pixels": 3277,
+      "eligible_samples": 1523,
+      "audited_samples": 4387,
+      "sample_retention_fraction": 0.3471620697515386,
+      "eligible_label_pixels": 15683281,
+      "audited_label_pixels": 18086148,
+      "label_pixel_retention_fraction": 0.8671432413358555
+    },
+    {
+      "min_valid_fraction": 0.1,
+      "min_valid_pixels": 6554,
+      "eligible_samples": 993,
+      "audited_samples": 4387,
+      "sample_retention_fraction": 0.22635058126282198,
+      "eligible_label_pixels": 13160057,
+      "audited_label_pixels": 18086148,
+      "label_pixel_retention_fraction": 0.7276318318306364
+    }
+  ]
+}

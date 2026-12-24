@@ -1,0 +1,4 @@
+﻿model,evaluation_mode,test_pairs_total,test_pairs_both_valid_nonzero,both_valid_pixels,both_valid_fraction_of_grid,rmse_dbz_both_valid,mae_dbz_both_valid,target_valid_pixels,target_valid_fraction_of_grid,rmse_dbz_target_valid,mae_dbz_target_valid
+persistence,baseline,570,569,3285388,0.087949,8.699545,5.989678,4169778,0.111624,12.481632,8.569564
+radar_only,single_seed,570,569,3285388,0.087949,6.697922,4.865199,4169778,0.111624,7.325031,5.280518
+radar_himawari,single_seed,570,569,3285388,0.087949,6.609875,4.783572,4169778,0.111624,7.119953,5.163372

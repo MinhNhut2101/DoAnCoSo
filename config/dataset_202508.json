@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "period_utc": ["2025-08-01", "2025-08-31"],
+  "time_format": "ISO 8601 UTC",
+  "paths": {
+    "radar_raw": "2025 Pro-Raw T08",
+    "inventory": "outputs/inventory.csv",
+    "existing_stage5": "outputs/full_month_202508"
+  },
+  "grid": {
+    "shape_yx": [256, 256],
+    "cell_m": 1000,
+    "center_latitude": 10.6596,
+    "center_longitude": 106.7283,
+    "projection": "aeqd",
+    "datum": "WGS84"
+  },
+  "radar": {
+    "scan_task": "CD2",
+    "source_moment": "DB_DBZ2",
+    "output_variable": "DBZH",
+    "units": "dBZ",
+    "height_m": 2000,
+    "height_reference": "MSL",
+    "nominal_max_range_m": 120000,
+    "algorithm": "Nearest ray within 1 degree and nearest gate per sweep; vertical linear Z between adjacent sweeps; 4/3 Earth",
+    "missing_value": "NaN",
+    "masks": {
+      "radar_observation_mask": "1 if any sampled sweep has a geometrically usable gate at this horizontal position, regardless of DBZH availability or CAPPI altitude",
+      "beam_support": "1 if adjacent usable sweeps bracket the CAPPI altitude",
+      "radar_valid_mask": "1 if CAPPI DBZH is finite"
+    }
+  },
+  "himawari": {
+    "channels": ["B08", "B13", "B14", "B15", "B16"],
+    "units": "K",
+    "segments": ["04", "05"],
+    "resampling_current": {"method": "nearest", "radius_m": 5000},
+    "resampling_final": {
+      "method": "nearest",
+      "radius_m": 5000,
+      "basis": "Three-slot pilot: complete nearest coverage with no independent reference favoring bilinear",
+      "evidence": "outputs/rework_stage3/comparison.json"
+    },
+    "stage3_comparison": {
+      "slots": ["20250820_0000", "20250820_0010", "20250824_0030"],
+      "radius_m": {"nearest": 5000, "bilinear": 5000}
+    },
+    "timing": {
+      "nominal_frame_time_utc": "Frame identifier on the nominal 10-minute timeline; used to locate files",
+      "segment_observation_window_utc": "Earliest start and latest end from the selected source segment headers; store source segments and provenance",
+      "scanline_time_utc": "Observation time for a specific image line; currently not extracted; use null with explicit availability status"
+    }
+  },
+  "matching": {
+    "time_basis": "segment_observation_window_utc",
+    "current_objective": ["max_pair_count", "max_total_overlap", "min_total_midpoint_difference"],
+    "max_midpoint_difference_seconds": 300,
+    "requires_positive_overlap": true,
+    "strategy": "one_to_one"
+  },
+  "quality": {"low_valid_fraction_threshold": 0.05, "denominator": "all_grid_cells"},
+  "radar_pilot": [
+    "20/NHB250820000303.RAWK4E9",
+    "20/NHB250820234304.RAWNCXE",
+    "24/NHB250824003303.RAWNFR4"
+  ],
+  "himawari_pilot_slots": [
+    "20250820_0000", "20250820_0010", "20250824_0030"
+  ]
+}

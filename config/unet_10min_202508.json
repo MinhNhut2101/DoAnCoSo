@@ -1,0 +1,70 @@
+{
+  "experiment_id": "unet_10min_202508",
+  "stage5_dir": "outputs/rework_stage5",
+  "stage6_dir": "outputs/rework_stage6",
+  "hsd_creation_csv": "outputs/unet_10min_202508/hsd_creation_times.csv",
+  "out_dir": "outputs/unet_10min_202508",
+  "grid": {
+    "shape_yx": [256, 256],
+    "cell_m": 1000,
+    "projection": "aeqd",
+    "datum": "WGS84",
+    "center_latitude": 10.6596,
+    "center_longitude": 106.7283,
+    "y_orientation": "south_to_north"
+  },
+  "channels": {
+    "himawari_order": ["B08", "B13", "B14", "B15", "B16"],
+    "himawari_units": "K",
+    "radar_variable": "DBZH",
+    "radar_units": "dBZ",
+    "cappi_height_m_msl": 2000
+  },
+  "pairing": {
+    "representative_timestamp": "radar_end_utc",
+    "lead_seconds": 600,
+    "lead_tolerance_seconds": 10,
+    "satellite_policy": "uniform_previous_cycle",
+    "satellite_nominal_offset_seconds": -600,
+    "require_sat_obs_end_lte_issue": true,
+    "require_sat_creation_lte_issue": true,
+    "require_target_start_gt_issue": true,
+    "require_same_utc_day": true,
+    "min_target_valid_fraction": 0.001
+  },
+  "splits": {
+    "train_days_utc": ["2025-08-01", "2025-08-21"],
+    "validation_days_utc": ["2025-08-22", "2025-08-26"],
+    "test_days_utc": ["2025-08-27", "2025-08-31"]
+  },
+  "model": {
+    "architecture": "SmallUNet",
+    "base_channels": 8,
+    "depth": 3,
+    "norm": "batchnorm",
+    "dropout": 0.0,
+    "variant_a_name": "radar_only",
+    "variant_a_in_channels": 2,
+    "variant_b_name": "radar_himawari",
+    "variant_b_in_channels": 12
+  },
+  "training": {
+    "seed": 202508,
+    "epochs": 8,
+    "early_stopping_patience": 3,
+    "batch_size": 8,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "loss": "masked_mse_normalized_target_valid",
+    "selection_metric": "val_rmse_dbz_both_valid",
+    "num_threads": 8,
+    "num_workers": 2,
+    "max_train_batches_per_epoch": null
+  },
+  "evaluation": {
+    "primary_mask": "input_radar_valid_and_target_radar_valid",
+    "secondary_mask": "target_radar_valid",
+    "bootstrap_samples": 2000,
+    "bootstrap_seed": 20250827
+  }
+}
